@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperasse</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Paperasse</h1>
+    <p>Abonnements, garanties, papiers : ne ratez plus une échéance.</p>
+  </header>
+
+  <main>
+    <section class="cartes" aria-label="Résumé">
+      <div class="carte"><span class="libelle">Abonnements par mois</span><span id="cout-mensuel" class="valeur">–</span></div>
+      <div class="carte"><span class="libelle">Abonnements par an</span><span id="cout-annuel" class="valeur">–</span></div>
+      <div class="carte"><span class="libelle">Échéances dans 60 jours</span><span id="nb-prochaines" class="valeur">–</span></div>
+    </section>
+
+    <section>
+      <h2 id="titre-formulaire">Ajouter une échéance</h2>
+      <form id="formulaire">
+        <input type="hidden" name="id">
+        <label>Nom <input name="nom" required maxlength="200" placeholder="Assurance auto"></label>
+        <label>Catégorie
+          <select name="categorie">
+            <option value="abonnement">Abonnement</option>
+            <option value="garantie">Garantie</option>
+            <option value="document">Document</option>
+            <option value="entretien">Entretien</option>
+            <option value="autre">Autre</option>
+          </select>
+        </label>
+        <label>Date <input name="date_echeance" type="date" required></label>
+        <label>Périodicité
+          <select name="periodicite">
+            <option value="aucune">Aucune</option>
+            <option value="mensuelle">Mensuelle</option>
+            <option value="trimestrielle">Trimestrielle</option>
+            <option value="annuelle">Annuelle</option>
+          </select>
+        </label>
+        <label>Montant (€) <input name="montant" type="number" min="0" step="0.01"></label>
+        <label>Rappel (jours avant) <input name="rappel_jours_avant" type="number" min="0" max="365" value="30"></label>
+        <label class="large">Notes <textarea name="notes" rows="2"></textarea></label>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="annuler" hidden>Annuler</button>
+        </div>
+      </form>
+      <p id="erreur" role="alert" hidden></p>
+    </section>
+
+    <section>
+      <h2>Mes échéances</h2>
+      <label>Filtrer
+        <select id="filtre">
+          <option value="">Toutes</option>
+          <option value="abonnement">Abonnements</option>
+          <option value="garantie">Garanties</option>
+          <option value="document">Documents</option>
+          <option value="entretien">Entretiens</option>
+          <option value="autre">Autres</option>
+        </select>
+      </label>
+      <table>
+        <thead>
+          <tr><th>Nom</th><th>Catégorie</th><th>Date</th><th>Dans</th><th>Montant</th><th></th></tr>
+        </thead>
+        <tbody id="liste"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
